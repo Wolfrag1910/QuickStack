@@ -751,7 +751,7 @@ public final class TerminalService {
         List<Component> searchLore = new ArrayList<>();
         if (session.hasSearchQuery()) {
             searchLore.add(Component.text("Active: ", NamedTextColor.GRAY)
-                    .append(Component.text(""" + session.getSearchQuery() + """, NamedTextColor.YELLOW)));
+                    .append(Component.text("\"" + session.getSearchQuery() + "\"", NamedTextColor.YELLOW)));
         } else {
             searchLore.add(Component.text("Active: None", NamedTextColor.DARK_GRAY));
         }
@@ -834,7 +834,7 @@ public final class TerminalService {
                 shown = shown.substring(0, 14) + "…";
             }
             return Component.text("Terminal • ", NamedTextColor.DARK_PURPLE)
-                    .append(Component.text(""" + shown + """, NamedTextColor.DARK_AQUA));
+                    .append(Component.text("\"" + shown + "\"", NamedTextColor.DARK_AQUA));
         }
         return Component.text("Storage Terminal", NamedTextColor.DARK_PURPLE);
     }
