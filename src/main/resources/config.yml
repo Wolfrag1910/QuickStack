@@ -1,0 +1,74 @@
+# QuickStack Configuration (Paper 26.3)
+
+# Default radius in blocks between a Quick Stack Station and its linked chests.
+# Enshrouded's standard Quick Stack Station uses 16m.
+default-range: 16
+
+# Hard maximum range allowed when setting a per-station override via /qs range <blocks>.
+max-range: 64
+
+# Distance calculation mode:
+#   SPHERE - Euclidean 3D distance (feels most natural around a station).
+#   CUBE   - Chebychev distance (square/box radius along X, Y, Z).
+distance-mode: SPHERE
+
+# Maximum number of chests that can be linked to one station. Set to -1 for unlimited.
+max-chests-per-station: -1
+
+# Container block types allowed to be linked as Magic Chests.
+allowed-containers:
+  - CHEST
+  - TRAPPED_CHEST
+  - BARREL
+
+# Quick stack deposit behavior:
+# When false (default), hotbar slots 0-8 are left untouched so tools/weapons stay safe.
+include-hotbar: false
+
+# When true (default), remaining matching items also fill empty slots inside any
+# linked chest that already contains at least one item of that exact type.
+# When false, only existing partial stacks are topped up.
+fill-empty-slots-in-matching-chest: true
+
+# When false (default), bulk Quick Stack skips unstackable items (max stack size 1,
+# e.g. swords/tools/potions) so players don't accidentally deposit spare gear.
+# Unstackables are still displayed and withdrawable/depositable inside the Storage Terminal.
+allow-unstackables: false
+
+# Visual and audio feedback.
+effects:
+  particles: true
+  sounds: true
+
+# Survival crafting recipes for the Station, Storage Terminal, and Linker.
+# Station (Lodestone):
+#   S P S   (Stone Bricks, Ender Pearl, Stone Bricks)
+#   A C A   (Amethyst Shard, Chest, Amethyst Shard)
+#   S S S   (Stone Bricks)
+# Storage Terminal (Lectern):
+#   G P G   (Glass Pane, Ender Pearl, Glass Pane)
+#   A L A   (Amethyst Shard, Lectern, Amethyst Shard)
+#   B C B   (Stone Bricks, Chest, Stone Bricks)
+# Linker (Amethyst Shard):
+#   . P .   (Ender Pearl)
+#   . A .   (Amethyst Shard)
+#   . R .   (Stick)
+crafting:
+  enabled: true
+
+# Storage Terminal GUI settings (Option A - dedicated block linked to a Station).
+terminal:
+  # Allow depositing brand-new items (not yet stored in any linked chest) from the Terminal.
+  allow-new-items-deposit: true
+
+  # Allow overflowing into any linked chest with free space when matching chests are full.
+  allow-overflow-to-empty-chest: true
+
+  # Default sort order: COUNT_DESC, COUNT_ASC, NAME_ASC, or TYPE.
+  default-sort: COUNT_DESC
+
+  # Upper bound on the Custom Amount pop-up slider (players can still type higher numbers).
+  custom-amount-slider-max: 256
+
+  # -1 uses the linked Station's effective range; set a positive number to override for Terminals only.
+  max-link-range: -1

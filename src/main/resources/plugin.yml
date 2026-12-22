@@ -1,0 +1,21 @@
+name: QuickStack
+version: '${version}'
+main: com.quickstack.QuickStackPlugin
+description: Server-side Enshrouded-style Quick Stack Station, Magic Chests, and Storage Terminal GUI.
+author: QuickStack
+api-version: '26.3'
+
+commands:
+  quickstack:
+    description: Manage Quick Stack Stations, Storage Terminals, and Linker wands.
+    usage: /<command> <station|terminal|wand|range|reload|help>
+    aliases: [qs]
+    permission: quickstack.use
+
+permissions:
+  quickstack.use:
+    description: Allows crafting, linking, and using Quick Stack Stations and Storage Terminals.
+    default: true
+  quickstack.admin:
+    description: Allows spawning stations/terminals/wands, changing station ranges, and reloading config.
+    default: op
