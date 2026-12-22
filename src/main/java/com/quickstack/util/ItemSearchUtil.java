@@ -74,7 +74,7 @@ public final class ItemSearchUtil {
             return true;
         }
         String haystack = buildSearchText(item);
-        String[] tokens = query.trim().toLowerCase(Locale.ROOT).split("\s+");
+        String[] tokens = query.trim().toLowerCase(Locale.ROOT).split("\\s+");
         for (String token : tokens) {
             if (!token.isEmpty() && !haystack.contains(token)) {
                 return false;
