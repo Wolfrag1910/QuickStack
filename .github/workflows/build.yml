@@ -1,0 +1,39 @@
+name: Build QuickStack Plugin
+
+on:
+  push:
+    branches: [ main, master ]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v7
+
+      - name: Set up Java 25 (Temurin)
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v6
+        with:
+          gradle-version: '9.1.0'
+
+      - name: Build plugin JAR
+        run: gradle build --no-daemon
+
+      - name: Upload QuickStack JAR artifact
+        uses: actions/upload-artifact@v7
+        with:
+          path: build/libs/QuickStack-*.jar
+          archive: false
+          if-no-files-found: error
